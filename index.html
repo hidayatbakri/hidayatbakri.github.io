@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,73 +12,135 @@
     />
   </head>
   <body class="bg-gray-950">
-    <nav class="p-4 bg-black">
+    <nav class="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-white/10 px-4 py-3 md:px-6">
       <div
-        class="flex justify-between items-center mx-auto container max-w-7xl h-14"
+        class="flex justify-between items-center mx-auto container max-w-7xl h-12"
       >
-        <div>
-          <h1 class="anton-regular text-white text-2xl">Hidayat.</h1>
-        </div>
-        <div>
-          <ul
-            id="nav-menu"
-            class="absolute -right-5 -top-6 hidden h-dvh w-screen flex-col rounded bg-gray-900 px-3 pt-10 text-slate-600 md:relative md:right-auto md:top-0 md:flex md:h-auto md:w-auto md:flex-row md:gap-7 md:bg-transparent md:px-0 md:pt-0"
-          >
-            <li class="py-4 md:py-0">
-              <a
-                href="#home"
-                class="page-scroll text-white hover:text-amber-300"
-                >Home</a
-              >
-            </li>
-            <li class="py-4 md:py-0">
-              <a
-                href="#about"
-                class="page-scroll text-white hover:text-amber-300"
-                >About</a
-              >
-            </li>
-            <li class="py-4 md:py-0">
-              <a
-                href="#services"
-                class="page-scroll text-white hover:text-amber-300"
-                >Services</a
-              >
-            </li>
-            <li class="py-4 md:py-0">
-              <a
-                href="#projects"
-                class="page-scroll text-white hover:text-amber-300"
-                >Projects</a
-              >
-            </li>
-            <li class="py-4 md:py-0">
-              <a
-                href="#contact"
-                class="page-scroll text-white hover:text-amber-300"
-                >Contact</a
-              >
-            </li>
-          </ul>
-        </div>
-        <button
-          id="btn-toggle-nav-menu"
-          class="z-50 block h-12 w-12 rounded border cursor-pointer border-gray-200 md:hidden"
+        <a href="#home" class="page-scroll flex items-center">
+          <h1 class="anton-regular text-white text-2xl tracking-wide hover:text-amber-300 transition-colors">
+            Hidayat.
+          </h1>
+        </a>
+
+        <!-- Desktop & Mobile Navigation Menu -->
+        <ul
+          id="nav-menu"
+          class="absolute top-full left-0 w-full hidden flex-col bg-zinc-950/95 backdrop-blur-xl border-b border-white/10 px-6 py-5 shadow-2xl transition-all duration-300 md:static md:top-auto md:left-auto md:w-auto md:flex md:flex-row md:items-center md:gap-8 md:bg-transparent md:border-0 md:p-0 md:shadow-none"
         >
-          <i class="bi bi-list text-2xl text-gray-100"></i>
-        </button>
+          <li class="py-2.5 md:py-0 border-b border-white/5 md:border-0">
+            <a
+              href="#home"
+              class="page-scroll block text-zinc-300 hover:text-amber-300 font-medium tracking-wide transition-colors duration-200"
+              data-i18n="nav.home"
+              >Home</a
+            >
+          </li>
+          <li class="py-2.5 md:py-0 border-b border-white/5 md:border-0">
+            <a
+              href="#about"
+              class="page-scroll block text-zinc-300 hover:text-amber-300 font-medium tracking-wide transition-colors duration-200"
+              data-i18n="nav.about"
+              >About</a
+            >
+          </li>
+          <li class="py-2.5 md:py-0 border-b border-white/5 md:border-0">
+            <a
+              href="#services"
+              class="page-scroll block text-zinc-300 hover:text-amber-300 font-medium tracking-wide transition-colors duration-200"
+              data-i18n="nav.services"
+              >Services</a
+            >
+          </li>
+          <li class="py-2.5 md:py-0 border-b border-white/5 md:border-0">
+            <a
+              href="#projects"
+              class="page-scroll block text-zinc-300 hover:text-amber-300 font-medium tracking-wide transition-colors duration-200"
+              data-i18n="nav.projects"
+              >Projects</a
+            >
+          </li>
+          <li class="py-2.5 md:py-0 border-b border-white/5 md:border-0">
+            <a
+              href="#contact"
+              class="page-scroll block text-zinc-300 hover:text-amber-300 font-medium tracking-wide transition-colors duration-200"
+              data-i18n="nav.contact"
+              >Contact</a
+            >
+          </li>
+
+          <!-- Mobile Language Switcher (Inside mobile menu drawer) -->
+          <li class="pt-4 mt-2 border-t border-white/10 flex items-center justify-between md:hidden">
+            <span class="text-xs uppercase tracking-wider text-zinc-400 font-medium" data-i18n="nav.language">Language</span>
+            <div class="inline-flex items-center rounded-full bg-zinc-900 border border-white/15 p-0.5 text-xs font-semibold">
+              <button
+                type="button"
+                class="lang-btn px-3 py-1 rounded-full transition-all duration-200 cursor-pointer"
+                data-lang="en"
+                aria-label="Switch language to English"
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                class="lang-btn px-3 py-1 rounded-full transition-all duration-200 cursor-pointer"
+                data-lang="id"
+                aria-label="Ganti bahasa ke Indonesia"
+              >
+                ID
+              </button>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Right Side: Desktop Language Switcher + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <!-- Desktop Language Switcher Pill -->
+          <div
+            class="hidden md:inline-flex items-center rounded-full bg-zinc-900/90 border border-white/10 p-0.5 text-xs font-semibold shadow-inner"
+            role="group"
+            aria-label="Language selection"
+          >
+            <button
+              type="button"
+              class="lang-btn px-3 py-1 rounded-full transition-all duration-200 cursor-pointer"
+              data-lang="en"
+              aria-label="Switch language to English"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              class="lang-btn px-3 py-1 rounded-full transition-all duration-200 cursor-pointer"
+              data-lang="id"
+              aria-label="Ganti bahasa ke Indonesia"
+            >
+              ID
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger / Close Button -->
+          <button
+            id="btn-toggle-nav-menu"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            class="flex items-center justify-center h-10 w-10 rounded-lg border border-white/15 bg-white/5 text-gray-200 hover:text-amber-300 hover:border-amber-300/40 hover:bg-white/10 transition-colors cursor-pointer md:hidden focus:outline-none focus:ring-2 focus:ring-amber-300/50"
+          >
+            <i id="nav-toggle-icon" class="bi bi-list text-2xl"></i>
+          </button>
+        </div>
       </div>
     </nav>
 
     <section id="home" class="mb-10">
       <div class="container md:mx-auto max-w-7xl mt-5 flex justify-between">
-        <h1 class="text-gray-300 hover:text-white text-xs md:text-sm">
+        <h1 class="text-gray-300 hover:text-white text-xs md:text-sm" data-i18n="hero.tag1">
           [ Software Engineer ]
         </h1>
-        <h1 class="text-gray-300 hover:text-white text-xs md:text-sm">
+        <h1 class="text-gray-300 hover:text-white text-xs md:text-sm" data-i18n="hero.tag2">
           [ Backend & System Design ]
         </h1>
-        <h1 class="text-gray-300 hover:text-white text-xs md:text-sm">
+        <h1 class="text-gray-300 hover:text-white text-xs md:text-sm" data-i18n="hero.tag3">
           [ Scalable Architecture ]
         </h1>
       </div>
@@ -87,31 +149,37 @@
         class="container md:mx-auto max-w-7xl flex items-center min-h-[80vh] md:flex-row flex-col-reverse gap-y-5"
       >
         <div class="md:flex-1">
-          <h1 class="text-white text-xl anton-regular">
-            Hi, I’m Hidayat Bakri
+          <h1 class="text-amber-300 text-lg md:text-xl uppercase anton-regular tracking-wide mb-2" data-i18n="hero.role">
+            FULL STACK & AI SYSTEMS ENGINEER
           </h1>
-          <h2 class="text-7xl text-white uppercase anton-regular">
-            Building Reliable
+          <h2 class="text-5xl md:text-7xl text-white uppercase anton-regular leading-tight" data-i18n="hero.headline">
+            BUILDING SCALABLE WEB PLATFORMS &
             <span class="text-amber-300 anton-regular font-black">
-              Software Systems
+              PRODUCTION-GRADE AUTOMATION
             </span>
-            <br />
-            for Real-World Impact
           </h2>
+          <p class="text-zinc-400 text-lg md:text-xl font-light mt-6 max-w-xl leading-relaxed" data-i18n="hero.description">
+            I engineer high-throughput backend architectures, multi-tenant SaaS platforms, and automated data pipelines designed to eliminate manual business bottlenecks.
+          </p>
 
-          <div class="action-button flex-wrap my-10 flex gap-3">
-            <a href="#contact" class="page-scroll">
+          <div class="action-button flex-wrap my-10 flex gap-4">
+            <a
+              href="mailto:hidayatbakri13@gmail.com?subject=Project%20Inquiry%20via%20Portfolio"
+              class="inline-block"
+            >
               <button
-                class="cursor-pointer hover:bg-gray-200 text-2xl uppercase bg-white text-black py-4 w-60 anton-regular"
+                class="cursor-pointer hover:bg-amber-500 text-2xl uppercase bg-amber-400 text-white py-4 w-60 anton-regular transition-colors duration-300"
+                data-i18n="hero.cta_contact"
               >
-                Let's Collabaorate
+                GET IN TOUCH
               </button>
             </a>
-            <a href="#projects" class="page-scroll">
+            <a href="#projects" class="page-scroll inline-block">
               <button
-                class="cursor-pointer hover:bg-amber-500 text-2xl uppercase bg-amber-400 text-white py-4 w-60 anton-regular"
+                class="cursor-pointer hover:bg-gray-200 text-2xl uppercase bg-white text-black py-4 w-60 anton-regular transition-colors duration-300"
+                data-i18n="hero.cta_work"
               >
-                View my work
+                VIEW WORK
               </button>
             </a>
           </div>
@@ -129,49 +197,67 @@
     <section id="boundaries" class="mb-72 lg:mb-16 overflow-hidden">
       <h1
         class="text-gray-500 text-9xl anton-regular font-black text-scroll-boundaries text-nowrap uppercase"
+        data-i18n="ticker.marquee"
       >
-        Software engineer ◆ system architect ◆ problem solver
+        PRODUCTION-GRADE ARCHITECTURE ◆ MULTI-TENANT SAAS ◆ BACKEND SCALABILITY ◆ WORKFLOW AUTOMATION ◆ SECURE APIS ◆ DATA PIPELINES
       </h1>
     </section>
 
-    <section id="about" class="h-screen lg:mb-16 mb-72 flex items-center">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <section id="about" class="min-h-screen lg:mb-16 mb-72 flex items-center py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center container mx-auto max-w-7xl">
         <div>
           <img
             src="./assets/img-about.png"
             alt="about image"
-            class="w-full object-cover"
+            class="w-full object-cover rounded-xl"
           />
         </div>
         <div class="px-5">
-          <h1 class="text-amber-300 uppercase anton-regular text-xl mb-2">
-            About Me
+          <h1 class="text-amber-300 uppercase anton-regular text-xl mb-2" data-i18n="about.label">
+            ABOUT ME
           </h1>
           <h2
-            class="text-white uppercase anton-regular font-bold text-5xl mb-5"
+            class="text-white uppercase anton-regular font-bold text-4xl md:text-5xl mb-6 leading-tight"
+            data-i18n="about.headline"
           >
-            Building reliable software systems through thoughtful engineering.
+            FROM COMPLEX REQUIREMENTS TO ROBUST, MAINTAINABLE SYSTEMS.
           </h2>
 
-          <p class="text-gray-200 text-justify text-lg mb-10">
-            Hi, I’m Hidayat Bakri, a Software Engineer with a strong focus on
-            building reliable, scalable, and maintainable systems. I enjoy
-            translating complex problems into well-structured software solutions
-            through clean code, thoughtful architecture, and practical
-            engineering decisions.
-            <br />
-            My work involves designing backend services, defining system
-            workflows, optimizing application performance, and ensuring software
-            can grow safely alongside real-world usage. I believe great software
-            is built at the intersection of clarity, consistency, and long-term
-            thinking.
+          <p class="text-gray-300 text-justify text-base md:text-lg mb-4 leading-relaxed font-light" data-i18n="about.p1">
+            I engineer production software focused on operational stability, clean data architecture, and practical workflow automation. My technical stack centers on high-concurrency backend services in Go using Clean Architecture, paired with modular, responsive frontends built with Vue 3 and TypeScript.
           </p>
 
-          <a href="">
+          <p class="text-gray-300 text-justify text-base md:text-lg mb-6 leading-relaxed font-light" data-i18n="about.p2">
+            Rather than relying on generic wrappers or fragile abstractions, I build systems from first principles—whether designing multi-tenant database schemas with isolated institutional boundaries, securing transaction pipelines with concurrency-safe locks, or implementing asynchronous worker processes. My focus is delivering resilient software that directly drives operational efficiency.
+          </p>
+
+          <div class="mb-8 space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="text-amber-400 mt-1"><i class="bi bi-check-circle-fill text-lg"></i></span>
+              <p class="text-gray-300 text-sm md:text-base leading-relaxed" data-i18n="about.prop1">
+                <strong class="text-white font-semibold">End-to-End System Delivery:</strong> Architecture spanning relational database schemas to component-driven, responsive user interfaces.
+              </p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-amber-400 mt-1"><i class="bi bi-check-circle-fill text-lg"></i></span>
+              <p class="text-gray-300 text-sm md:text-base leading-relaxed" data-i18n="about.prop2">
+                <strong class="text-white font-semibold">High Concurrency & Integrity:</strong> Transaction integrity protected by row-level locks to prevent data inconsistencies under peak load.
+              </p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-amber-400 mt-1"><i class="bi bi-check-circle-fill text-lg"></i></span>
+              <p class="text-gray-300 text-sm md:text-base leading-relaxed" data-i18n="about.prop3">
+                <strong class="text-white font-semibold">Applied AI & Automation:</strong> Workflow automation powered by asynchronous background workers and contextual LLM/vision model integrations.
+              </p>
+            </div>
+          </div>
+
+          <a href="CV FullStackDev.pdf" target="_blank" download>
             <button
-              class="cursor-pointer hover:bg-amber-500 text-2xl uppercase bg-amber-400 text-white py-4 w-60 anton-regular"
+              class="cursor-pointer hover:bg-amber-500 text-xl md:text-2xl uppercase bg-amber-400 text-white py-4 px-8 anton-regular transition-colors duration-300"
+              data-i18n="about.resume_btn"
             >
-              Download Resume
+              DOWNLOAD RESUME (PDF)
             </button>
           </a>
         </div>
@@ -181,37 +267,39 @@
     <section id="skills" class="md:my-16 my-32">
       <div class="container mx-auto max-w-7xl px-4">
         <div class="mb-12 text-center md:text-left">
-          <h1 class="text-amber-300 uppercase anton-regular text-xl mb-2">
+          <h1 class="text-amber-300 uppercase anton-regular text-xl mb-2" data-i18n="skills.label">
             My Skillset
           </h1>
-          <h2 class="text-white uppercase anton-regular font-bold text-5xl">
+          <h2 class="text-white uppercase anton-regular font-bold text-5xl" data-i18n="skills.headline">
             Tools & Technologies I Use
           </h2>
         </div>
 
+        <!-- Category 1: Frontend & Interface Architecture -->
         <h3
           class="text-white anton-regular uppercase text-2xl mb-6 border-b border-gray-700 pb-2"
+          data-i18n="skills.cat1"
         >
-          Web Development & Tools
+          Frontend & Interface Architecture
         </h3>
         <div
-          class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-6 mb-12"
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-12"
         >
-          <!-- Go -->
+          <!-- Vue 3 -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
-              src="https://cdn.simpleicons.org/go/white"
-              alt="Go"
+              src="https://cdn.simpleicons.org/vuedotjs/white"
+              alt="Vue 3"
               class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
             />
-            <span class="text-gray-300 text-sm">Go</span>
+            <span class="text-gray-300 text-sm">Vue 3</span>
           </div>
 
           <!-- TypeScript -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
               src="https://cdn.simpleicons.org/typescript/white"
@@ -221,105 +309,21 @@
             <span class="text-gray-300 text-sm">TypeScript</span>
           </div>
 
-          <!-- JavaScript -->
+          <!-- React.js -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
-          >
-            <img
-              src="https://cdn.simpleicons.org/javascript/white"
-              alt="JavaScript"
-              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
-            />
-            <span class="text-gray-300 text-sm">JavaScript</span>
-          </div>
-
-          <!-- React -->
-          <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
               src="https://cdn.simpleicons.org/react/white"
-              alt="React"
+              alt="React.js"
               class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
             />
-            <span class="text-gray-300 text-sm">React</span>
+            <span class="text-gray-300 text-sm">React.js</span>
           </div>
 
-          <!-- Laravel -->
+          <!-- Tailwind CSS -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
-          >
-            <img
-              src="https://cdn.simpleicons.org/laravel/white"
-              alt="Laravel"
-              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
-            />
-            <span class="text-gray-300 text-sm">Laravel</span>
-          </div>
-
-          <!-- PHP -->
-          <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
-          >
-            <img
-              src="https://cdn.simpleicons.org/php/white"
-              alt="PHP"
-              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
-            />
-            <span class="text-gray-300 text-sm">PHP</span>
-          </div>
-
-          <!-- PostgreSQL -->
-          <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
-          >
-            <img
-              src="https://cdn.simpleicons.org/postgresql/white"
-              alt="PostgreSQL"
-              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
-            />
-            <span class="text-gray-300 text-sm">PostgreSQL</span>
-          </div>
-
-          <!-- Docker -->
-          <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
-          >
-            <img
-              src="https://cdn.simpleicons.org/docker/white"
-              alt="Docker"
-              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
-            />
-            <span class="text-gray-300 text-sm">Docker</span>
-          </div>
-
-          <!-- Git -->
-          <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
-          >
-            <img
-              src="https://cdn.simpleicons.org/git/white"
-              alt="Git"
-              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
-            />
-            <span class="text-gray-300 text-sm">Git</span>
-          </div>
-
-          <!-- GitHub -->
-          <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
-          >
-            <img
-              src="https://cdn.simpleicons.org/github/white"
-              alt="GitHub"
-              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
-            />
-            <span class="text-gray-300 text-sm">GitHub</span>
-          </div>
-
-          <!-- Tailwind -->
-          <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
               src="https://cdn.simpleicons.org/tailwindcss/white"
@@ -329,69 +333,80 @@
             <span class="text-gray-300 text-sm">Tailwind CSS</span>
           </div>
 
-          <!-- VS Code -->
+          <!-- JavaScript (ES6+) -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
-              src="https://cdn.simpleicons.org/codementor/white"
-              alt="VS Code"
+              src="https://cdn.simpleicons.org/javascript/white"
+              alt="JavaScript (ES6+)"
               class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
             />
-            <span class="text-gray-300 text-sm">VS Code</span>
+            <span class="text-gray-300 text-sm">JavaScript (ES6+)</span>
+          </div>
+
+          <!-- HTML5/CSS3 -->
+          <div
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
+          >
+            <img
+              src="https://cdn.simpleicons.org/html5/white"
+              alt="HTML5/CSS3"
+              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
+            />
+            <span class="text-gray-300 text-sm">HTML5/CSS3</span>
           </div>
         </div>
 
+        <!-- Category 2: Backend, Database & Infrastructure -->
         <h3
           class="text-white anton-regular uppercase text-2xl mb-6 border-b border-gray-700 pb-2"
+          data-i18n="skills.cat2"
         >
-          Data & Machine Learning
+          Backend, Database & Infrastructure
         </h3>
         <div
-          class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-6 mb-12"
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-6 mb-12"
         >
+          <!-- Go (Clean Architecture) -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
-              src="https://cdn.simpleicons.org/python/white"
-              alt="Python"
+              src="https://cdn.simpleicons.org/go/white"
+              alt="Go (Clean Architecture)"
               class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
             />
-            <span class="text-gray-300 text-sm">Python</span>
+            <span class="text-gray-300 text-sm">Go (Clean Arch)</span>
           </div>
+
+          <!-- PHP (Laravel) -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
-              src="https://cdn.simpleicons.org/pandas/white"
-              alt="Pandas"
+              src="https://cdn.simpleicons.org/laravel/white"
+              alt="PHP (Laravel)"
               class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
             />
-            <span class="text-gray-300 text-sm">Pandas</span>
+            <span class="text-gray-300 text-sm">PHP (Laravel)</span>
           </div>
+
+          <!-- PostgreSQL -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
-              src="https://cdn.simpleicons.org/numpy/white"
-              alt="NumPy"
+              src="https://cdn.simpleicons.org/postgresql/white"
+              alt="PostgreSQL"
               class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
             />
-            <span class="text-gray-300 text-sm">NumPy</span>
+            <span class="text-gray-300 text-sm">PostgreSQL</span>
           </div>
+
+          <!-- MySQL -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
-          >
-            <img
-              src="https://cdn.simpleicons.org/scikitlearn/white"
-              alt="Scikit-learn"
-              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
-            />
-            <span class="text-gray-300 text-sm">Scikit-learn</span>
-          </div>
-          <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
               src="https://cdn.simpleicons.org/mysql/white"
@@ -400,35 +415,136 @@
             />
             <span class="text-gray-300 text-sm">MySQL</span>
           </div>
+
+          <!-- Redis -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
-              src="https://cdn.simpleicons.org/streamlit/white"
-              alt="Streamlit"
+              src="https://cdn.simpleicons.org/redis/white"
+              alt="Redis"
               class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
             />
-            <span class="text-gray-300 text-sm">Streamlit</span>
+            <span class="text-gray-300 text-sm">Redis</span>
           </div>
+
+          <!-- Docker -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
-              src="https://cdn.simpleicons.org/plotly/white"
-              alt="Plotly"
+              src="https://cdn.simpleicons.org/docker/white"
+              alt="Docker"
               class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
             />
-            <span class="text-gray-300 text-sm">Plotly</span>
+            <span class="text-gray-300 text-sm">Docker</span>
           </div>
+
+          <!-- Linux (Ubuntu) -->
           <div
-            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1"
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
           >
             <img
-              src="https://cdn.simpleicons.org/googlesheets/white"
-              alt="Excel"
+              src="https://cdn.simpleicons.org/ubuntu/white"
+              alt="Linux (Ubuntu)"
               class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
             />
-            <span class="text-gray-300 text-sm">Excel</span>
+            <span class="text-gray-300 text-sm">Linux (Ubuntu)</span>
+          </div>
+
+          <!-- Nginx -->
+          <div
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
+          >
+            <img
+              src="https://cdn.simpleicons.org/nginx/white"
+              alt="Nginx"
+              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
+            />
+            <span class="text-gray-300 text-sm">Nginx</span>
+          </div>
+        </div>
+
+        <!-- Category 3: AI, Data & Automation -->
+        <h3
+          class="text-white anton-regular uppercase text-2xl mb-6 border-b border-gray-700 pb-2"
+          data-i18n="skills.cat3"
+        >
+          AI, Data & Automation
+        </h3>
+        <div
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-12"
+        >
+          <!-- Python -->
+          <div
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
+          >
+            <img
+              src="https://cdn.simpleicons.org/python/white"
+              alt="Python"
+              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
+            />
+            <span class="text-gray-300 text-sm">Python</span>
+          </div>
+
+          <!-- PyTorch -->
+          <div
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
+          >
+            <img
+              src="https://cdn.simpleicons.org/pytorch/white"
+              alt="PyTorch"
+              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
+            />
+            <span class="text-gray-300 text-sm">PyTorch</span>
+          </div>
+
+          <!-- Gemini API -->
+          <div
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
+          >
+            <img
+              src="https://cdn.simpleicons.org/googlegemini/white"
+              alt="Gemini API"
+              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
+            />
+            <span class="text-gray-300 text-sm">Gemini API</span>
+          </div>
+
+          <!-- Workflow Automation -->
+          <div
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
+          >
+            <img
+              src="https://cdn.simpleicons.org/n8n/white"
+              alt="Workflow Automation"
+              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
+            />
+            <span class="text-gray-300 text-sm">Workflow Automation</span>
+          </div>
+
+          <!-- Asynchronous Workers -->
+          <div
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
+          >
+            <img
+              src="https://cdn.simpleicons.org/celery/white"
+              alt="Asynchronous Workers"
+              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
+            />
+            <span class="text-gray-300 text-sm">Async Workers</span>
+          </div>
+
+          <!-- RESTful APIs -->
+          <div
+            class="skill-item group flex flex-col items-center gap-3 rounded-lg bg-gray-800 p-4 transition-all duration-300 hover:bg-gray-700 hover:-translate-y-1 text-center"
+          >
+            <img
+              src="https://cdn.simpleicons.org/postman/white"
+              alt="RESTful APIs"
+              class="h-16 w-16 object-contain filter grayscale transition-all duration-300 group-hover:filter-none"
+            />
+            <span class="text-gray-300 text-sm">RESTful APIs</span>
           </div>
         </div>
       </div>
@@ -439,174 +555,154 @@
         <div class="mb-12 md:text-left">
           <h1
             class="text-amber-300 uppercase anton-regular text-xl mb-2 text-center"
+            data-i18n="services.label"
           >
             My Services
           </h1>
           <h2
             class="text-white uppercase anton-regular font-bold text-5xl text-center"
+            data-i18n="services.headline"
           >
             Solutions I Offer
           </h2>
         </div>
 
+        <!-- Service Card 1 -->
         <div
           class="service-item mb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
         >
           <div class="lg:order-1 order-2">
             <img
               src="./assets/softwareengineer.jpg"
-              alt="Software Engineering Services"
-              class="shadow-xl object-cover h-[350px] w-full lg:h-[450px]"
+              alt="High-Performance Backend & Database Systems"
+              class="shadow-xl object-cover h-[350px] w-full lg:h-[450px] rounded-xl"
             />
           </div>
 
           <div class="lg:order-2 order-1 text-center lg:text-left">
             <h3
               class="text-white uppercase anton-regular text-3xl md:text-4xl mb-4"
+              data-i18n="services.card1.title"
             >
-              Software Engineering
+              High-Performance Backend & Database Systems
             </h3>
 
-            <p class="text-gray-300 text-lg mb-6 leading-relaxed">
-              I design and build reliable, scalable, and maintainable software
-              systems with a strong focus on backend engineering and system
-              architecture. My approach emphasizes clean code, clear system
-              boundaries, and long-term sustainability.
+            <p class="text-gray-300 text-lg mb-6 leading-relaxed" data-i18n="services.card1.desc">
+              High-velocity backend architectures and optimized database schema designs engineered for high concurrency without infrastructure bloat.
             </p>
 
             <ul
               class="text-gray-400 text-base list-disc list-inside space-y-2 mb-6"
             >
-              <li>
-                Backend Development: Building robust APIs and services using Go,
-                PHP (Laravel), and modern backend practices.
+              <li data-i18n="services.card1.point1">
+                Clean Architecture REST APIs built with Go and Laravel.
               </li>
-              <li>
-                System Design: Structuring scalable architectures, defining
-                service boundaries, and designing data flows.
+              <li data-i18n="services.card1.point2">
+                PostgreSQL/MySQL relational schema optimization with concurrency-safe transactions (row-level locking).
               </li>
-              <li>
-                Database & Performance: Designing efficient schemas, optimizing
-                queries, and improving application performance.
-              </li>
-              <li>
-                DevOps & Deployment: Containerized applications with Docker,
-                version control with Git, and CI-ready workflows.
+              <li data-i18n="services.card1.point3">
+                Caching layers with Redis, security middleware, and Role-Based Access Control (RBAC).
               </li>
             </ul>
 
             <a
-              href="#projects"
+              href="mailto:hidayatbakri13@gmail.com?subject=Inquiry%20-%20Backend%20Architecture"
               class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium text-white bg-amber-400 hover:bg-amber-500 anton-regular transition-colors duration-300 uppercase"
+              data-i18n="services.card1.cta"
             >
-              View Engineering Work
+              DISCUSS BACKEND ARCHITECTURE
             </a>
           </div>
         </div>
 
+        <!-- Service Card 2 -->
         <div
           class="service-item mb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
         >
           <div class="lg:order-2 order-2">
             <img
               src="./assets/webdev.jpg"
-              alt="Web Development Services"
-              class="shadow-xl object-cover h-[350px] w-full lg:h-[450px]"
+              alt="Multi-Tenant SaaS & Custom Web Platforms"
+              class="shadow-xl object-cover h-[350px] w-full lg:h-[450px] rounded-xl"
             />
           </div>
 
           <div class="lg:order-1 order-1 text-center lg:text-left">
             <h3
               class="text-white uppercase anton-regular text-3xl md:text-4xl mb-4"
+              data-i18n="services.card2.title"
             >
-              Web Application Development
+              Multi-Tenant SaaS & Custom Web Platforms
             </h3>
 
-            <p class="text-gray-300 text-lg mb-6 leading-relaxed">
-              I build modern web applications that balance performance,
-              usability, and maintainability. From backend-driven platforms to
-              responsive user interfaces, I focus on delivering clean and
-              production-ready solutions.
+            <p class="text-gray-300 text-lg mb-6 leading-relaxed" data-i18n="services.card2.desc">
+              Modular web platform development built from scratch for B2B requirements, internal operational portals, and multi-tenant applications.
             </p>
 
             <ul
               class="text-gray-400 text-base list-disc list-inside space-y-2 mb-6"
             >
-              <li>
-                Frontend Development: React, TypeScript, and modern JavaScript
-                for interactive user experiences.
+              <li data-i18n="services.card2.point1">
+                Frontend Single Page Applications (SPA) built with Vue 3, TypeScript, and Tailwind CSS.
               </li>
-              <li>
-                UI Styling: Tailwind CSS and Bootstrap for clean, responsive
-                layouts.
+              <li data-i18n="services.card2.point2">
+                Multi-tenant architecture featuring automated subdomain provisioning and institutional data isolation.
               </li>
-              <li>
-                Full-Stack Integration: Seamless communication between frontend
-                and backend services.
-              </li>
-              <li>
-                Custom Applications: Dashboards, internal tools, and
-                business-oriented web platforms.
+              <li data-i18n="services.card2.point3">
+                Modular asynchronous state handling and standardized component design systems.
               </li>
             </ul>
 
             <a
-              href="#projects"
+              href="mailto:hidayatbakri13@gmail.com?subject=Inquiry%20-%20SaaS%20Platform"
               class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium text-white bg-amber-400 hover:bg-amber-500 anton-regular transition-colors duration-300 uppercase"
+              data-i18n="services.card2.cta"
             >
-              View Web Projects
+              BUILD A SAAS PLATFORM
             </a>
           </div>
         </div>
 
+        <!-- Service Card 3 -->
         <div
           class="service-item mb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
         >
           <div class="lg:order-1 order-2">
             <img
               src="./assets/aieng.jpg"
-              alt="AI & Data Engineering Services"
-              class="shadow-xl object-cover h-[350px] w-full lg:h-[450px]"
+              alt="Business Workflow & Process Automation"
+              class="shadow-xl object-cover h-[350px] w-full lg:h-[450px] rounded-xl"
             />
           </div>
           <div class="lg:order-2 order-1 text-center lg:text-left">
             <h3
               class="text-white uppercase anton-regular text-3xl md:text-4xl mb-4"
+              data-i18n="services.card3.title"
             >
-              Artificial Intelligence & Data
+              Business Workflow & Process Automation
             </h3>
-            <p class="text-gray-300 text-lg mb-6 leading-relaxed">
-              As an AI Engineer, I help your business leverage the power of data
-              and intelligent algorithms. This service includes:
+            <p class="text-gray-300 text-lg mb-6 leading-relaxed" data-i18n="services.card3.desc">
+              Eliminating manual operational bottlenecks through background queue workers, location-based validations, and contextual AI API integrations.
             </p>
             <ul
               class="text-gray-400 text-base list-disc list-inside space-y-2 mb-6"
             >
-              <li>
-                Data Scientist: Analyzing complex data to find valuable insights
-                and predict future trends.
+              <li data-i18n="services.card3.point1">
+                Context-augmented generation using Google Gemini API and background queue processing.
               </li>
-              <li>
-                Data Analyst: Transforming raw data into easy-to-understand
-                reports and interactive visualizations to support
-                decision-making.
+              <li data-i18n="services.card3.point2">
+                Staff attendance engines and data verification powered by GPS geofencing and facial capture.
               </li>
-              <li>
-                Machine Learning: Developing and implementing ML models that can
-                learn from data, from simple regression to complex
-                classification.
-              </li>
-              <li>
-                Deep Learning: Designing and training neural networks for
-                advanced tasks like image recognition and natural language
-                processing.
+              <li data-i18n="services.card3.point3">
+                High-availability e-ticketing systems with instant, zero-downtime QR validation.
               </li>
             </ul>
             <a
-              href="#"
+              href="mailto:hidayatbakri13@gmail.com?subject=Inquiry%20-%20Workflow%20Automation"
               class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium text-white bg-amber-400 hover:bg-amber-500 anton-regular transition-colors duration-300 uppercase"
+              data-i18n="services.card3.cta"
             >
-              View my projects
+              AUTOMATE YOUR WORKFLOW
             </a>
           </div>
         </div>
@@ -618,28 +714,30 @@
         <div class="mb-20">
           <h1
             class="text-amber-400 uppercase tracking-tighter anton-regular text-lg mb-4"
+            data-i18n="projects.label"
           >
             Selected Works
           </h1>
           <h2
             class="text-white uppercase anton-regular font-bold text-5xl md:text-7xl leading-none"
+            data-i18n="projects.title"
           >
             Project<br />Showcase
           </h2>
-          <p class="text-zinc-500 text-lg mt-8 max-w-2xl leading-relaxed">
-            A selection of software, data, and AI systems built with an
-            engineering-first approach.
+          <p class="text-zinc-500 text-lg mt-8 max-w-2xl leading-relaxed" data-i18n="projects.subtitle">
+            A selection of software, data, and AI systems built with an engineering-first approach.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <!-- Project 1: MyPMB -->
           <div
             class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
           >
             <div class="aspect-video w-full overflow-hidden">
               <img
-                src="./assets/spmbruangaplikasi.png"
-                alt="SPMB Platform"
+                src="./assets/mypmb.jpg"
+                alt="MyPMB SaaS Engine & AI Page Builder"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
             </div>
@@ -649,129 +747,66 @@
                 <span
                   class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
                 >
-                  Laravel
+                  Go
                 </span>
                 <span
                   class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
                 >
-                  REST API
+                  Vue 3
                 </span>
                 <span
                   class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
                 >
-                  React
+                  TypeScript
                 </span>
                 <span
                   class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
                 >
-                  Tailwind
+                  PostgreSQL
                 </span>
                 <span
                   class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
                 >
-                  MySQL
+                  Gemini API
                 </span>
               </div>
 
               <h3
                 class="text-white anton-regular text-2xl uppercase mb-4 tracking-tight"
               >
-                SPMB Platform
+                MyPMB SaaS Engine & AI Page Builder
               </h3>
 
               <p
                 class="text-zinc-400 text-sm leading-relaxed mb-8 line-clamp-3 font-light"
+                data-i18n="projects.mypmb.desc"
               >
-                Multi-tenant admission management system designed for
-                educational institutions. Features institution onboarding,
-                configurable enrollment flows, and a RESTful API backend to
-                support scalable and maintainable online student admissions.
+                Multi-tenant SaaS platform (mypmb.id) for educational institution admissions management. Automates pre-onboarding workflows, dynamic subdomain provisioning, and asynchronous AI landing page generation via Google Gemini API.
               </p>
 
               <div
                 class="mt-auto pt-6 border-t border-white/5 flex items-center gap-6"
               >
                 <a
-                  href="#"
-                  class="text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors"
-                  >GitHub</a
-                >
-                <a
-                  href="https://spmb.web.id/"
+                  href="https://mypmb.id"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="text-xs uppercase tracking-widest text-amber-400 hover:text-amber-300 transition-colors"
+                  data-i18n="projects.visit_site"
                   >Visit Site</a
                 >
               </div>
             </div>
           </div>
-          <div
-            class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
-          >
-            <div class="aspect-video w-full overflow-hidden">
-              <img
-                src="./assets/trainingcenter.png"
-                alt="Training Center Platform"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-            </div>
 
-            <div class="p-8 flex flex-col flex-1">
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span
-                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
-                >
-                  Laravel
-                </span>
-                <span
-                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
-                >
-                  Tailwind
-                </span>
-                <span
-                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
-                >
-                  MySQL
-                </span>
-              </div>
-
-              <h3
-                class="text-white anton-regular text-2xl uppercase mb-4 tracking-tight"
-              >
-                TrainingCenter Platform
-              </h3>
-
-              <p
-                class="text-zinc-400 text-sm leading-relaxed mb-8 line-clamp-3 font-light"
-              >
-                A certified training registration and management platform
-                designed to support digital skill development programs. Enables
-                course publishing, participant enrollment, and structured
-                training workflows with a scalable Laravel-based backend.
-              </p>
-
-              <div
-                class="mt-auto pt-6 border-t border-white/5 flex items-center gap-6"
-              >
-                <a
-                  href="#"
-                  class="text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors"
-                  >GitHub</a
-                >
-                <a
-                  href="https://trainingcenter.id/"
-                  class="text-xs uppercase tracking-widest text-amber-400 hover:text-amber-300 transition-colors"
-                  >Visit Site</a
-                >
-              </div>
-            </div>
-          </div>
+          <!-- Project 2: SIAKAD -->
           <div
             class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
           >
             <div class="aspect-video w-full overflow-hidden">
               <img
                 src="./assets/siakadazca.png"
-                alt="SIAKAD AZCA"
+                alt="Automated Enterprise Attendance & SIAKAD Engine"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
             </div>
@@ -780,52 +815,62 @@
               <div class="flex flex-wrap gap-2 mb-6">
                 <span
                   class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
-                  >Laravel</span
                 >
+                  Laravel
+                </span>
                 <span
                   class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
-                  >MySQL</span
                 >
+                  Vue.js
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  MySQL
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  GPS Geofencing
+                </span>
               </div>
 
               <h3
                 class="text-white anton-regular text-2xl uppercase mb-4 tracking-tight"
               >
-                SIAKAD AZCA
+                Automated Enterprise Attendance & SIAKAD Engine
               </h3>
 
               <p
                 class="text-zinc-400 text-sm leading-relaxed mb-8 line-clamp-3 font-light"
+                data-i18n="projects.siakad.desc"
               >
-                Production-grade academic information system with attendance,
-                grading, and role-based access control for real-world
-                deployment.
+                Automated staff attendance system with GPS geofencing and facial photo verification, integrated into a centralized Academic Information System (SIAKAD) for monitoring attendance, tahfidz, and daily evaluations.
               </p>
 
               <div
                 class="mt-auto pt-6 border-t border-white/5 flex items-center gap-6"
               >
                 <a
-                  href="#"
-                  class="text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors"
-                  >GitHub</a
-                >
-                <a
                   href="https://siakad.azca.sch.id/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="text-xs uppercase tracking-widest text-amber-400 hover:text-amber-300 transition-colors"
+                  data-i18n="projects.visit_site"
                   >Visit Site</a
                 >
               </div>
             </div>
           </div>
 
+          <!-- Project 3: TrainingCenter QR -->
           <div
             class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
           >
             <div class="aspect-video w-full overflow-hidden">
               <img
-                src="./assets/customerltv.png"
-                alt="FinTech Customer LTV"
+                src="./assets/trainingcenter.png"
+                alt="High-Availability QR Ticketing Platform"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
             </div>
@@ -834,52 +879,125 @@
               <div class="flex flex-wrap gap-2 mb-6">
                 <span
                   class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
-                  >AI</span
                 >
+                  PHP (Laravel)
+                </span>
                 <span
                   class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
-                  >Python</span
                 >
+                  MySQL
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  QR Engine
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  Nginx
+                </span>
               </div>
 
               <h3
                 class="text-white anton-regular text-2xl uppercase mb-4 tracking-tight"
               >
-                FinTech Customer LTV
+                High-Availability QR Ticketing Platform
               </h3>
 
               <p
                 class="text-zinc-400 text-sm leading-relaxed mb-8 line-clamp-3 font-light"
+                data-i18n="projects.ticket.desc"
               >
-                End-to-end predictive system to estimate customer lifetime value
-                for a digital wallet using regression models and business-driven
-                evaluation.
+                Large-scale event e-ticketing platform with real-time QR code validation, architected to securely process hundreds of concurrent transactions without double-booking collisions or latency delays.
               </p>
 
               <div
                 class="mt-auto pt-6 border-t border-white/5 flex items-center gap-6"
               >
                 <a
-                  href="https://github.com/hidayatbakri/fintech-customer-ltv.git"
-                  class="text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors"
-                  >GitHub</a
-                >
-                <a
-                  href="https://public.tableau.com/app/profile/hidayat.bakri/viz/LTVCustomer/Dashboard1?publish=yes"
+                  href="https://trainingcenter.id/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="text-xs uppercase tracking-widest text-amber-400 hover:text-amber-300 transition-colors"
-                  >View Project</a
+                  data-i18n="projects.visit_site"
+                  >Visit Site</a
                 >
               </div>
             </div>
           </div>
 
+          <!-- Project 4: Fyno & WhatsApp -->
+          <div
+            class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
+          >
+            <div class="aspect-video w-full overflow-hidden">
+              <img
+                src="./assets/dashexcel.png"
+                alt="Fyno & WhatsApp Automated Gateway"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+            </div>
+
+            <div class="p-8 flex flex-col flex-1">
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  Go
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  WhatsApp API
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  PostgreSQL
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  Redis
+                </span>
+              </div>
+
+              <h3
+                class="text-white anton-regular text-2xl uppercase mb-4 tracking-tight"
+              >
+                Fyno & WhatsApp Automated Gateway
+              </h3>
+
+              <p
+                class="text-zinc-400 text-sm leading-relaxed mb-8 line-clamp-3 font-light"
+                data-i18n="projects.fyno.desc"
+              >
+                Conversational transaction recording engine and automated messaging gateway for invoice dispatch, recurring operational notifications, and real-time daily financial reconciliation.
+              </p>
+
+              <div
+                class="mt-auto pt-6 border-t border-white/5 flex items-center gap-6"
+              >
+                <a
+                  href="https://github.com/hidayatbakri"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: Applied Vision -->
           <div
             class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
           >
             <div class="aspect-video w-full overflow-hidden">
               <img
                 src="./assets/facerecog.jpg"
-                alt="Facial Expression Recognition"
+                alt="Applied Vision & Document Classification Pipeline"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
             </div>
@@ -888,40 +1006,48 @@
               <div class="flex flex-wrap gap-2 mb-6">
                 <span
                   class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
-                  >Deep Learning</span
                 >
+                  Python
+                </span>
                 <span
                   class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
-                  >Vision</span
                 >
+                  PyTorch
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  Transfer Learning
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  REST API
+                </span>
               </div>
 
               <h3
                 class="text-white anton-regular text-2xl uppercase mb-4 tracking-tight"
               >
-                Face Recognition
+                Applied Vision & Document Classification Pipeline
               </h3>
 
               <p
                 class="text-zinc-400 text-sm leading-relaxed mb-8 line-clamp-3 font-light"
+                data-i18n="projects.vision.desc"
               >
-                Transfer learning–based facial expression classifier using
-                EfficientNet-B2, evaluated across multiple preprocessing
-                strategies.
+                Image classification and document data extraction pipeline powered by transfer learning models, optimized for low-latency edge server inference without compute waste.
               </p>
 
               <div
                 class="mt-auto pt-6 border-t border-white/5 flex items-center gap-6"
               >
                 <a
-                  href="#"
+                  href="https://github.com/hidayatbakri"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors"
                   >GitHub</a
-                >
-                <a
-                  href="#"
-                  class="text-xs uppercase tracking-widest text-amber-400 hover:text-amber-300 transition-colors"
-                  >Live Demo</a
                 >
               </div>
             </div>
@@ -933,87 +1059,110 @@
     <section id="contact" class="my-16 md:my-32">
       <div class="container mx-auto max-w-7xl px-4">
         <div class="mb-16 text-center">
-          <h1 class="text-amber-300 uppercase anton-regular text-xl mb-2">
+          <h1 class="text-amber-300 uppercase anton-regular text-xl mb-2" data-i18n="contact.label">
             Contact
           </h1>
-          <h2 class="text-white uppercase anton-regular font-bold text-5xl">
-            Let's Build Something Together
+          <h2 class="text-white uppercase anton-regular font-bold text-5xl" data-i18n="contact.headline">
+            LET'S BUILD SOMETHING TOGETHER
           </h2>
-          <p class="text-gray-400 text-lg mt-4 max-w-2xl mx-auto">
-            Have a project in mind or just want to connect? I'm always open to
-            new opportunities and collaborations.
+          <p class="text-gray-400 text-lg mt-4 max-w-2xl mx-auto" data-i18n="contact.sub">
+            Available for technical contracting, backend architecture consulting, and custom platform development.
           </p>
         </div>
 
-        <div class="max-w-2xl mx-auto">
+        <div class="max-w-3xl mx-auto">
           <div class="border-y border-gray-700">
+            <!-- 1. Email -->
             <a
-              href="mailto:hidayatbakri13@gmail.com"
-              class="group flex justify-between items-center py-8 border-b border-gray-700 transition-all duration-300"
+              href="mailto:hidayatbakri13@gmail.com?subject=Project%20Inquiry%20via%20Portfolio"
+              class="group flex justify-between items-center py-6 border-b border-gray-700 transition-all duration-300"
             >
-              <span
-                class="text-white text-3xl md:text-4xl anton-regular uppercase transition-all duration-300 group-hover:text-amber-300"
-              >
-                Email Me
-              </span>
+              <div>
+                <span class="block text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1" data-i18n="contact.email_label">
+                  Email (Direct Inquiry)
+                </span>
+                <span
+                  class="text-white text-xl md:text-3xl anton-regular uppercase transition-all duration-300 group-hover:text-amber-300"
+                >
+                  hidayatbakri13@gmail.com
+                </span>
+              </div>
               <i
                 class="bi bi-arrow-right text-3xl text-gray-500 transition-all duration-300 group-hover:text-amber-300 group-hover:translate-x-2"
               ></i>
             </a>
 
+            <!-- 2. LinkedIn -->
             <a
               href="https://www.linkedin.com/in/hidayat-yy/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex justify-between items-center py-8 border-b border-gray-700 transition-all duration-300"
+              class="group flex justify-between items-center py-6 border-b border-gray-700 transition-all duration-300"
             >
-              <span
-                class="text-white text-3xl md:text-4xl anton-regular uppercase transition-all duration-300 group-hover:text-amber-300"
-              >
-                LinkedIn
-              </span>
+              <div>
+                <span class="block text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">
+                  LinkedIn
+                </span>
+                <span
+                  class="text-white text-xl md:text-3xl anton-regular uppercase transition-all duration-300 group-hover:text-amber-300"
+                >
+                  linkedin.com/in/hidayat-yy
+                </span>
+              </div>
               <i
                 class="bi bi-arrow-right text-3xl text-gray-500 transition-all duration-300 group-hover:text-amber-300 group-hover:translate-x-2"
               ></i>
             </a>
 
+            <!-- 3. GitHub -->
             <a
               href="https://github.com/hidayatbakri"
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex justify-between items-center py-8 border-b border-gray-700 transition-all duration-300"
+              class="group flex justify-between items-center py-6 border-b border-gray-700 transition-all duration-300"
             >
-              <span
-                class="text-white text-3xl md:text-4xl anton-regular uppercase transition-all duration-300 group-hover:text-amber-300"
-              >
-                GitHub
-              </span>
+              <div>
+                <span class="block text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">
+                  GitHub
+                </span>
+                <span
+                  class="text-white text-xl md:text-3xl anton-regular uppercase transition-all duration-300 group-hover:text-amber-300"
+                >
+                  github.com/hidayatbakri
+                </span>
+              </div>
               <i
                 class="bi bi-arrow-right text-3xl text-gray-500 transition-all duration-300 group-hover:text-amber-300 group-hover:translate-x-2"
               ></i>
             </a>
 
+            <!-- 4. X (Twitter) -->
             <a
-              href="https://instagram.com/hidayat_yy"
+              href="https://x.com/hidayatspace"
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex justify-between items-center py-8 transition-all duration-300"
+              class="group flex justify-between items-center py-6 transition-all duration-300"
             >
-              <span
-                class="text-white text-3xl md:text-4xl anton-regular uppercase transition-all duration-300 group-hover:text-amber-300"
-              >
-                Instagram
-              </span>
+              <div>
+                <span class="block text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">
+                  X (Twitter)
+                </span>
+                <span
+                  class="text-white text-xl md:text-3xl anton-regular uppercase transition-all duration-300 group-hover:text-amber-300"
+                >
+                  @hidayatspace
+                </span>
+              </div>
               <i
-                class="bi bi-arrow-right text-3xl text-gray-500 transition-all duration-300 group-hover:text-amber-300 group-hover:translate-x-2"
+                class="bi bi-twitter-x text-2xl text-gray-500 transition-all duration-300 group-hover:text-amber-300 group-hover:translate-x-2"
               ></i>
             </a>
           </div>
         </div>
 
         <footer class="mt-32 text-center relative">
-          <p class="text-gray-500">
-            © 2025 Hidayat Bakri. All rights reserved.
+          <p class="text-gray-500" data-i18n="footer.copyright">
+            © 2026 Hidayat Bakri. All rights reserved.
           </p>
 
           <a href="#home" class="page-scroll absolute right-0 -top-16">
@@ -1032,9 +1181,275 @@
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
-      $("#btn-toggle-nav-menu").on("click", () => {
-        $("#nav-menu").toggleClass("hidden");
+      // ==========================================
+      // Multi-Language (i18n) Engine & Controller
+      // ==========================================
+      const translations = {
+        en: {
+          // Navigation
+          "nav.home": "Home",
+          "nav.about": "About",
+          "nav.services": "Services",
+          "nav.projects": "Projects",
+          "nav.contact": "Contact",
+          "nav.language": "Language",
+
+          // Hero Section
+          "hero.tag1": "[ Software Engineer ]",
+          "hero.tag2": "[ Backend & System Design ]",
+          "hero.tag3": "[ Scalable Architecture ]",
+          "hero.role": "FULL STACK & AI SYSTEMS ENGINEER",
+          "hero.headline": 'BUILDING SCALABLE WEB PLATFORMS & <span class="text-amber-300 anton-regular font-black">PRODUCTION-GRADE AUTOMATION</span>',
+          "hero.description": "I engineer high-throughput backend architectures, multi-tenant SaaS platforms, and automated data pipelines designed to eliminate manual business bottlenecks.",
+          "hero.cta_contact": "GET IN TOUCH",
+          "hero.cta_work": "VIEW WORK",
+
+          // Ticker Marquee
+          "ticker.marquee": "PRODUCTION-GRADE ARCHITECTURE ◆ MULTI-TENANT SAAS ◆ BACKEND SCALABILITY ◆ WORKFLOW AUTOMATION ◆ SECURE APIS ◆ DATA PIPELINES",
+
+          // About Section
+          "about.label": "ABOUT ME",
+          "about.headline": "FROM COMPLEX REQUIREMENTS TO ROBUST, MAINTAINABLE SYSTEMS.",
+          "about.p1": "I engineer production software focused on operational stability, clean data architecture, and practical workflow automation. My technical stack centers on high-concurrency backend services in Go using Clean Architecture, paired with modular, responsive frontends built with Vue 3 and TypeScript.",
+          "about.p2": "Rather than relying on generic wrappers or fragile abstractions, I build systems from first principles—whether designing multi-tenant database schemas with isolated institutional boundaries, securing transaction pipelines with concurrency-safe locks, or implementing asynchronous worker processes. My focus is delivering resilient software that directly drives operational efficiency.",
+          "about.prop1": '<strong class="text-white font-semibold">End-to-End System Delivery:</strong> Architecture spanning relational database schemas to component-driven, responsive user interfaces.',
+          "about.prop2": '<strong class="text-white font-semibold">High Concurrency & Integrity:</strong> Transaction integrity protected by row-level locks to prevent data inconsistencies under peak load.',
+          "about.prop3": '<strong class="text-white font-semibold">Applied AI & Automation:</strong> Workflow automation powered by asynchronous background workers and contextual LLM/vision model integrations.',
+          "about.resume_btn": "DOWNLOAD RESUME (PDF)",
+
+          // Skills Section
+          "skills.label": "My Skillset",
+          "skills.headline": "Tools & Technologies I Use",
+          "skills.cat1": "Frontend & Interface Architecture",
+          "skills.cat2": "Backend, Database & Infrastructure",
+          "skills.cat3": "AI, Data & Automation",
+
+          // Services Section
+          "services.label": "My Services",
+          "services.headline": "Solutions I Offer",
+
+          "services.card1.title": "High-Performance Backend & Database Systems",
+          "services.card1.desc": "High-velocity backend architectures and optimized database schema designs engineered for high concurrency without infrastructure bloat.",
+          "services.card1.point1": "Clean Architecture REST APIs built with Go and Laravel.",
+          "services.card1.point2": "PostgreSQL/MySQL relational schema optimization with concurrency-safe transactions (row-level locking).",
+          "services.card1.point3": "Caching layers with Redis, security middleware, and Role-Based Access Control (RBAC).",
+          "services.card1.cta": "DISCUSS BACKEND ARCHITECTURE",
+
+          "services.card2.title": "Multi-Tenant SaaS & Custom Web Platforms",
+          "services.card2.desc": "Modular web platform development built from scratch for B2B requirements, internal operational portals, and multi-tenant applications.",
+          "services.card2.point1": "Frontend Single Page Applications (SPA) built with Vue 3, TypeScript, and Tailwind CSS.",
+          "services.card2.point2": "Multi-tenant architecture featuring automated subdomain provisioning and institutional data isolation.",
+          "services.card2.point3": "Modular asynchronous state handling and standardized component design systems.",
+          "services.card2.cta": "BUILD A SAAS PLATFORM",
+
+          "services.card3.title": "Business Workflow & Process Automation",
+          "services.card3.desc": "Eliminating manual operational bottlenecks through background queue workers, location-based validations, and contextual AI API integrations.",
+          "services.card3.point1": "Context-augmented generation using Google Gemini API and background queue processing.",
+          "services.card3.point2": "Staff attendance engines and data verification powered by GPS geofencing and facial capture.",
+          "services.card3.point3": "High-availability e-ticketing systems with instant, zero-downtime QR validation.",
+          "services.card3.cta": "AUTOMATE YOUR WORKFLOW",
+
+          // Projects Section
+          "projects.label": "Selected Works",
+          "projects.title": "Project<br />Showcase",
+          "projects.subtitle": "A selection of software, data, and AI systems built with an engineering-first approach.",
+          "projects.visit_site": "Visit Site",
+
+          "projects.mypmb.desc": "Multi-tenant SaaS platform (mypmb.id) for educational institution admissions management. Automates pre-onboarding workflows, dynamic subdomain provisioning, and asynchronous AI landing page generation via Google Gemini API.",
+          "projects.siakad.desc": "Automated staff attendance system with GPS geofencing and facial photo verification, integrated into a centralized Academic Information System (SIAKAD) for monitoring attendance, tahfidz, and daily evaluations.",
+          "projects.ticket.desc": "Large-scale event e-ticketing platform with real-time QR code validation, architected to securely process hundreds of concurrent transactions without double-booking collisions or latency delays.",
+          "projects.fyno.desc": "Conversational transaction recording engine and automated messaging gateway for invoice dispatch, recurring operational notifications, and real-time daily financial reconciliation.",
+          "projects.vision.desc": "Image classification and document data extraction pipeline powered by transfer learning models, optimized for low-latency edge server inference without compute waste.",
+
+          // Contact & Footer Section
+          "contact.label": "Contact",
+          "contact.headline": "LET'S BUILD SOMETHING TOGETHER",
+          "contact.sub": "Available for technical contracting, backend architecture consulting, and custom platform development.",
+          "contact.email_label": "Email (Direct Inquiry)",
+          "footer.copyright": "© 2026 Hidayat Bakri. All rights reserved."
+        },
+        id: {
+          // Navigation
+          "nav.home": "Beranda",
+          "nav.about": "Tentang",
+          "nav.services": "Layanan",
+          "nav.projects": "Proyek",
+          "nav.contact": "Kontak",
+          "nav.language": "Bahasa",
+
+          // Hero Section
+          "hero.tag1": "[ Software Engineer ]",
+          "hero.tag2": "[ Backend & Perancangan Sistem ]",
+          "hero.tag3": "[ Arsitektur Terukur ]",
+          "hero.role": "FULL STACK & AI SYSTEMS ENGINEER",
+          "hero.headline": 'MEMBANGUN PLATFORM WEB TERUKUR & <span class="text-amber-300 anton-regular font-black">OTOMASI TINGKAT PRODUKSI</span>',
+          "hero.description": "Saya merancang arsitektur backend throughput tinggi, platform SaaS multi-tenant, dan pipeline data otomatis yang dirancang untuk mengeliminasi hambatan operasional bisnis.",
+          "hero.cta_contact": "HUBUNGI SAYA",
+          "hero.cta_work": "LIHAT KARYA",
+
+          // Ticker Marquee
+          "ticker.marquee": "ARSITEKTUR TINGKAT PRODUKSI ◆ SAAS MULTI-TENANT ◆ SKALABILITAS BACKEND ◆ OTOMASI ALUR KERJA ◆ API AMAN ◆ PIPELINE DATA",
+
+          // About Section
+          "about.label": "TENTANG SAYA",
+          "about.headline": "DARI KEBUTUHAN KOMPLEKS MENUJU SISTEM TANGGUH DAN MUDAH DIRAWAT.",
+          "about.p1": "Saya merekayasa perangkat lunak produksi yang berfokus pada stabilitas operasional, arsitektur data yang bersih, dan otomasi alur kerja praktis. Keahlian teknis saya berpusat pada layanan backend konkurensi tinggi dalam Go menggunakan Clean Architecture, dipadukan dengan frontend modular dan responsif menggunakan Vue 3 dan TypeScript.",
+          "about.p2": "Alih-alih mengandalkan pembungkus umum atau abstraksi rentan, saya membangun sistem dari prinsip dasar—baik merancang skema basis data multi-tenant dengan isolasi batasan institusi, mengamankan pipeline transaksi dengan concurrency lock, maupun mengimplementasikan pekerja latar asinkron. Fokus saya adalah menghasilkan software tangguh yang langsung mendorong efisiensi operasional.",
+          "about.prop1": '<strong class="text-white font-semibold">End-to-End System Delivery:</strong> Perancangan dari skema basis data relasional hingga arsitektur antarmuka pengguna berbasis komponen.',
+          "about.prop2": '<strong class="text-white font-semibold">High Concurrency & Integrity:</strong> Integritas transaksi terproteksi row-level locks untuk mencegah inkonsistensi data pada beban puncak.',
+          "about.prop3": '<strong class="text-white font-semibold">Applied AI & Automation:</strong> Otomasi alur kerja melalui asynchronous background workers dan integrasi model LLM/vision kontekstual.',
+          "about.resume_btn": "UNDUH RESUME (PDF)",
+
+          // Skills Section
+          "skills.label": "Keahlian Saya",
+          "skills.headline": "Alat & Teknologi yang Saya Gunakan",
+          "skills.cat1": "Frontend & Arsitektur Antarmuka",
+          "skills.cat2": "Backend, Basis Data & Infrastruktur",
+          "skills.cat3": "AI, Data & Otomasi",
+
+          // Services Section
+          "services.label": "Layanan Saya",
+          "services.headline": "Solusi yang Saya Tawarkan",
+
+          "services.card1.title": "Sistem Backend & Basis Data Performa Tinggi",
+          "services.card1.desc": "Arsitektur backend berkecepatan tinggi dan perancangan skema basis data teroptimasi untuk beban konkurensi tinggi tanpa redundansi infrastruktur.",
+          "services.card1.point1": "Clean Architecture REST APIs menggunakan Go dan Laravel.",
+          "services.card1.point2": "Optimasi skema relasional PostgreSQL/MySQL dengan transaksi konkurensi aman (row-level locking).",
+          "services.card1.point3": "Caching layer dengan Redis, middleware keamanan, dan Role-Based Access Control (RBAC).",
+          "services.card1.cta": "KONSULTASI ARSITEKTUR BACKEND",
+
+          "services.card2.title": "Platform SaaS Multi-Tenant & Web Kustom",
+          "services.card2.desc": "Pengembangan platform berbasis web modular dari nol untuk kebutuhan B2B, portal manajemen internal, dan aplikasi multi-tenant.",
+          "services.card2.point1": "Frontend Single Page Application (SPA) berbasis Vue 3, TypeScript, dan Tailwind CSS.",
+          "services.card2.point2": "Arsitektur multi-tenant dengan provisi subdomain otomatis dan isolasi data institusi.",
+          "services.card2.point3": "Penanganan status asinkronus modular dan antarmuka komponen terstandarisasi.",
+          "services.card2.cta": "BANGUN PLATFORM SAAS",
+
+          "services.card3.title": "Otomasi Alur Kerja & Proses Bisnis",
+          "services.card3.desc": "Mengeliminasi proses operasional manual melalui background workers, validasi berbasis lokasi, dan integrasi API AI kontekstual.",
+          "services.card3.point1": "Context-augmented generation menggunakan Google Gemini API dan background queue processing.",
+          "services.card3.point2": "Mesin validasi presensi dan verifikasi data berbasis geofencing GPS dan foto.",
+          "services.card3.point3": "Sistem e-ticketing berbasis validasi kode QR instan tanpa downtime.",
+          "services.card3.cta": "OTOMASIKAN ALUR KERJA ANDA",
+
+          // Projects Section
+          "projects.label": "Karya Terpilih",
+          "projects.title": "Showcase<br />Proyek",
+          "projects.subtitle": "Pilihan sistem perangkat lunak, data, dan AI yang dibangun dengan pendekatan rekayasa berstandar tinggi.",
+          "projects.visit_site": "Kunjungi Situs",
+
+          "projects.mypmb.desc": "Multi-tenant SaaS platform (mypmb.id) untuk manajemen pendaftaran institusi pendidikan. Mengotomasi alur pre-onboarding, provisi subdomain dinamis, dan pembuatan landing page cerdas secara asinkron berbasis Google Gemini API.",
+          "projects.siakad.desc": "Sistem presensi pegawai otomatis dengan validasi koordinat GPS dan verifikasi foto selfie, terintegrasi dengan Sistem Informasi Akademik (SIAKAD) terpusat untuk monitoring presensi, tahfidz, dan evaluasi harian.",
+          "projects.ticket.desc": "Sistem e-ticketing kegiatan skala besar dengan validasi QR-code real-time, dibangun untuk memproses transaksi ratusan peserta simultan secara aman tanpa tabrakan tiket ganda atau hambatan latensi.",
+          "projects.fyno.desc": "Mesin pencatatan transaksi percakapan dan gateway pesan otomatis untuk pengiriman tagihan, notifikasi operasional berkala, serta rekapitulasi data keuangan harian secara real-time.",
+          "projects.vision.desc": "Pipeline klasifikasi citra dan ekstraksi data dokumen berbasis model transfer learning teroptimasi untuk inferensi cepat pada edge server tanpa pemborosan komputasi.",
+
+          // Contact & Footer Section
+          "contact.label": "Kontak",
+          "contact.headline": "MARI MEMBANGUN SESUATU BERSAMA",
+          "contact.sub": "Tersedia untuk kontrak teknis, konsultasi arsitektur backend, dan pengembangan platform kustom.",
+          "contact.email_label": "Email (Kontak Langsung)",
+          "footer.copyright": "© 2026 Hidayat Bakri. Hak cipta dilindungi undang-undang."
+        }
+      };
+
+      function setLanguage(lang) {
+        if (!translations[lang]) {
+          lang = "en";
+        }
+
+        // Simpan preferensi ke localStorage
+        localStorage.setItem("portfolio_lang", lang);
+
+        // Update tag HTML lang attribute
+        document.documentElement.setAttribute("lang", lang);
+
+        // Update semua node DOM dengan atribut data-i18n
+        $("[data-i18n]").each(function () {
+          const key = $(this).attr("data-i18n");
+          if (translations[lang] && translations[lang][key] !== undefined) {
+            $(this).html(translations[lang][key]);
+          }
+        });
+
+        // Update active class pada seluruh switcher buttons (Desktop & Mobile)
+        $(".lang-btn").each(function () {
+          const btnLang = $(this).attr("data-lang");
+          if (btnLang === lang) {
+            $(this)
+              .addClass("bg-amber-400/20 text-amber-300 font-bold border-amber-400/40 shadow-xs")
+              .removeClass("text-zinc-400 hover:text-zinc-200 font-medium border-transparent")
+              .attr("aria-pressed", "true");
+          } else {
+            $(this)
+              .removeClass("bg-amber-400/20 text-amber-300 font-bold border-amber-400/40 shadow-xs")
+              .addClass("text-zinc-400 hover:text-zinc-200 font-medium border-transparent")
+              .attr("aria-pressed", "false");
+          }
+        });
+
+        // Refresh GSAP ScrollTrigger setelah perubahan layout teks DOM
+        if (typeof ScrollTrigger !== "undefined") {
+          ScrollTrigger.refresh();
+        }
+      }
+
+      // Handler klik tombol pemilih bahasa
+      $(document).on("click", ".lang-btn", function (e) {
+        e.preventDefault();
+        const selectedLang = $(this).attr("data-lang");
+        setLanguage(selectedLang);
       });
+
+      // Inisialisasi preferensi bahasa saat halaman dimuat
+      $(document).ready(function () {
+        const savedLang = localStorage.getItem("portfolio_lang") || "en";
+        setLanguage(savedLang);
+      });
+
+      // Mobile Navigation State Management
+      function openMobileMenu() {
+        $("#nav-menu").removeClass("hidden").addClass("flex");
+        $("#nav-toggle-icon").removeClass("bi-list").addClass("bi-x-lg");
+        $("#btn-toggle-nav-menu").attr("aria-expanded", "true");
+      }
+
+      function closeMobileMenu() {
+        $("#nav-menu").addClass("hidden").removeClass("flex");
+        $("#nav-toggle-icon").removeClass("bi-x-lg").addClass("bi-list");
+        $("#btn-toggle-nav-menu").attr("aria-expanded", "false");
+      }
+
+      $("#btn-toggle-nav-menu").on("click", function (e) {
+        e.stopPropagation();
+        if ($("#nav-menu").hasClass("hidden")) {
+          openMobileMenu();
+        } else {
+          closeMobileMenu();
+        }
+      });
+
+      // Close mobile menu when clicking outside
+      $(document).on("click", function (e) {
+        if (!$(e.target).closest("nav").length) {
+          closeMobileMenu();
+        }
+      });
+
+      // Close on Escape key press (A11y)
+      $(document).on("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeMobileMenu();
+        }
+      });
+
+      // Reset state when resizing to desktop
+      $(window).on("resize", function () {
+        if ($(window).width() >= 768) {
+          closeMobileMenu();
+        }
+      });
+
       const textElement = document.querySelector(".text-scroll-boundaries");
       gsap.registerPlugin(ScrollTrigger);
       gsap.to(".text-scroll-boundaries", {
@@ -1076,7 +1491,6 @@
             start: "top 80%",
             end: "top 1%",
             scrub: 1,
-            // markers: true,
           },
         });
 
@@ -1087,7 +1501,6 @@
             start: "bottom 60%",
             end: "bottom 40%",
             scrub: 1,
-            // markers: true,
           },
         });
       });
@@ -1095,18 +1508,28 @@
       $(".page-scroll").on("click", function (e) {
         var tujuan = $(this).attr("href");
 
-        $(".page-scroll").removeClass("active");
-        $(this).addClass("active");
-        $(".ul-menu").removeClass("active");
-        $("body").removeClass("menu-active");
+        if (tujuan && tujuan.startsWith("#")) {
+          var elemenTujuan = $(tujuan);
+          if (elemenTujuan.length) {
+            e.preventDefault();
 
-        var elemenTujuan = $(tujuan);
+            // Set active state di nav menu
+            $("#nav-menu .page-scroll").removeClass("active");
+            $('#nav-menu .page-scroll[href="' + tujuan + '"]').addClass("active");
 
-        $("html , body").animate({
-          scrollTop: elemenTujuan.offset().top - 120,
-        });
+            // Auto-close menu mobile saat link diklik
+            closeMobileMenu();
 
-        e.preventDefault();
+            // Smooth scroll dengan kompensasi tinggi sticky navbar
+            var navHeight = $("nav").outerHeight() || 64;
+            $("html, body").stop().animate(
+              {
+                scrollTop: elemenTujuan.offset().top - navHeight - 16,
+              },
+              600
+            );
+          }
+        }
       });
     </script>
   </body>

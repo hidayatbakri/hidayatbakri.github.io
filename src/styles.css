@@ -11,3 +11,7 @@
 .project-desc-item {
   opacity: 0.2;
 }
+
+.page-scroll.active {
+  color: #fcd34d !important; /* amber-300 */
+}
