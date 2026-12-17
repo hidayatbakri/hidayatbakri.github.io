@@ -152,7 +152,7 @@
           <h1 class="text-amber-300 text-lg md:text-xl uppercase anton-regular tracking-wide mb-2" data-i18n="hero.role">
             FULL STACK & AI SYSTEMS ENGINEER
           </h1>
-          <h2 class="text-5xl md:text-7xl text-white uppercase anton-regular leading-tight" data-i18n="hero.headline">
+          <h2 class="text-5xl md:text-7xl text-white uppercase anton-regular leading-[1.15]" data-i18n="hero.headline">
             BUILDING SCALABLE WEB PLATFORMS &
             <span class="text-amber-300 anton-regular font-black">
               PRODUCTION-GRADE AUTOMATION
@@ -730,7 +730,76 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          <!-- Project 1: MyPMB -->
+          <!-- Project 1: UMFI Cloud -->
+          <div
+            class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
+          >
+            <div class="aspect-video w-full overflow-hidden">
+              <img
+                src="./assets/umficloud.jpg"
+                alt="UMFI Cloud — Sharia ERP & Accounting SaaS"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+            </div>
+
+            <div class="p-8 flex flex-col flex-1">
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  Go
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  Vue 3
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  TypeScript
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  PostgreSQL
+                </span>
+                <span
+                  class="text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"
+                >
+                  Redis
+                </span>
+              </div>
+
+              <h3
+                class="text-white anton-regular text-2xl uppercase mb-4 tracking-tight"
+              >
+                UMFI Cloud — Sharia ERP & Accounting SaaS
+              </h3>
+
+              <p
+                class="text-zinc-400 text-sm leading-relaxed mb-8 line-clamp-3 font-light"
+                data-i18n="projects.umfi.desc"
+              >
+                Multi-tenant Sharia ERP & accounting SaaS integrating POS, FIFO inventory, double-entry accounting, Islamic contracts (Murabahah, Salam, Istishna', Ijarah), zakat compliance, and granular RBAC.
+              </p>
+
+              <div
+                class="mt-auto pt-6 border-t border-white/5 flex items-center gap-6"
+              >
+                <a
+                  href="https://umfic.id"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs uppercase tracking-widest text-amber-400 hover:text-amber-300 transition-colors"
+                  data-i18n="projects.visit_site"
+                  >Visit Site</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: MyPMB -->
           <div
             class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
           >
@@ -799,7 +868,7 @@
             </div>
           </div>
 
-          <!-- Project 2: SIAKAD -->
+          <!-- Project 3: SIAKAD -->
           <div
             class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
           >
@@ -863,7 +932,7 @@
             </div>
           </div>
 
-          <!-- Project 3: TrainingCenter QR -->
+          <!-- Project 4: TrainingCenter QR -->
           <div
             class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
           >
@@ -927,7 +996,7 @@
             </div>
           </div>
 
-          <!-- Project 4: Fyno & WhatsApp -->
+          <!-- Project 5: Fyno & WhatsApp -->
           <div
             class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
           >
@@ -990,7 +1059,7 @@
             </div>
           </div>
 
-          <!-- Project 5: Applied Vision -->
+          <!-- Project 6: Applied Vision -->
           <div
             class="group relative flex flex-col bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-amber-400/20"
           >
@@ -1154,7 +1223,7 @@
                 </span>
               </div>
               <i
-                class="bi bi-twitter-x text-2xl text-gray-500 transition-all duration-300 group-hover:text-amber-300 group-hover:translate-x-2"
+                class="bi bi-arrow-right text-3xl text-gray-500 transition-all duration-300 group-hover:text-amber-300 group-hover:translate-x-2"
               ></i>
             </a>
           </div>
@@ -1255,6 +1324,7 @@
           "projects.subtitle": "A selection of software, data, and AI systems built with an engineering-first approach.",
           "projects.visit_site": "Visit Site",
 
+          "projects.umfi.desc": "Multi-tenant Sharia ERP & accounting SaaS integrating POS, FIFO inventory, double-entry accounting, Islamic contracts (Murabahah, Salam, Istishna', Ijarah), zakat compliance, and granular RBAC.",
           "projects.mypmb.desc": "Multi-tenant SaaS platform (mypmb.id) for educational institution admissions management. Automates pre-onboarding workflows, dynamic subdomain provisioning, and asynchronous AI landing page generation via Google Gemini API.",
           "projects.siakad.desc": "Automated staff attendance system with GPS geofencing and facial photo verification, integrated into a centralized Academic Information System (SIAKAD) for monitoring attendance, tahfidz, and daily evaluations.",
           "projects.ticket.desc": "Large-scale event e-ticketing platform with real-time QR code validation, architected to securely process hundreds of concurrent transactions without double-booking collisions or latency delays.",
@@ -1338,6 +1408,7 @@
           "projects.subtitle": "Pilihan sistem perangkat lunak, data, dan AI yang dibangun dengan pendekatan rekayasa berstandar tinggi.",
           "projects.visit_site": "Kunjungi Situs",
 
+          "projects.umfi.desc": "Platform SaaS ERP & akuntansi syariah multi-tenant yang mengintegrasikan POS, stok FIFO, akuntansi double-entry, akad syariah (Murabahah, Salam, Istishna', Ijarah), kepatuhan zakat, dan manajemen RBAC.",
           "projects.mypmb.desc": "Multi-tenant SaaS platform (mypmb.id) untuk manajemen pendaftaran institusi pendidikan. Mengotomasi alur pre-onboarding, provisi subdomain dinamis, dan pembuatan landing page cerdas secara asinkron berbasis Google Gemini API.",
           "projects.siakad.desc": "Sistem presensi pegawai otomatis dengan validasi koordinat GPS dan verifikasi foto selfie, terintegrasi dengan Sistem Informasi Akademik (SIAKAD) terpusat untuk monitoring presensi, tahfidz, dan evaluasi harian.",
           "projects.ticket.desc": "Sistem e-ticketing kegiatan skala besar dengan validasi QR-code real-time, dibangun untuk memproses transaksi ratusan peserta simultan secara aman tanpa tabrakan tiket ganda atau hambatan latensi.",
